@@ -54,11 +54,16 @@ export function filtersObjectToArray(filters: QueryFilters, options: QueryOption
     const baseName = key.replace(/\d+$/, '');
     const paramName = key !== baseName ? key : undefined;
 
+    // Object filters come from request bodies. Only operator and value are taken from the
+    // client; everything else is derived server-side because it ends up in SQL text.
     if (filter?.name && filter?.value !== undefined) {
       return arr.concat({
-        ...filter,
+        name: baseName,
+        paramName,
         column: options?.columns?.[baseName] ?? FILTER_COLUMNS[baseName],
-        paramName: paramName ?? filter.paramName,
+        operator: filter.operator,
+        value: filter.value,
+        prefix: options?.prefix,
       });
     }
 
