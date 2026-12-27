@@ -7,7 +7,7 @@ This repository is a self-hosted fork of [umami-software/umami](https://github.c
 - The default branch is `master`.
 - Keep custom changes isolated from upstream files so upstream syncs stay clean. Prefer new fork-only files over edits to upstream application source or `.github/workflows/ci.yml`.
 - Always merge as `adastackio`. Never merge as `tuckpuck`.
-- Rebase and merge. Do not squash: Vercel deploys commits authored by a team member, and squash rewrites that author.
+- Squash and merge as `adastackio`. Vercel skips production deploys when the commit author on `master` is `tuckpuck`.
 
 ## Database safety
 

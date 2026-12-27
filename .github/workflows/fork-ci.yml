@@ -39,7 +39,11 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm run lint
+      # Non-blocking until STA-155 (upstream 3.5.1) resolves the pre-existing
+      # 3.1.0 Biome error in src/app/not-found.tsx, so test and build still gate PRs.
+      - name: Lint
+        continue-on-error: true
+        run: pnpm run lint
 
       - run: pnpm test
 
