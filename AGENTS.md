@@ -26,5 +26,10 @@ Fork CI lives in `.github/workflows/fork-ci.yml` (Node 24, pnpm 10.28):
 
 - `pnpm run lint` (`biome lint .`)
 - `pnpm test` (`vitest run`)
-- `pnpm run build` with `SKIP_DB_MIGRATION=1`
+- Local verification only (dummy values; do not use these settings in production):
+
+  ```sh
+  DATABASE_URL=postgresql://user:pass@localhost:5432/dummy APP_SECRET=ci-dummy-app-secret SKIP_DB_MIGRATION=1 SKIP_DB_CHECK=1 pnpm run build
+  ```
+
 - `pnpm audit --prod --audit-level high`
